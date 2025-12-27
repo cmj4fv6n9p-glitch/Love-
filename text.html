@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Portal 💜</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #2b1055, #7597de);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      width: 85%;
+      max-width: 400px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    h1 { font-size: 22px; margin-bottom: 20px; }
+
+    input {
+      width: 80%;
+      padding: 12px;
+      border-radius: 25px;
+      border: none;
+      outline: none;
+      text-align: center;
+      font-size: 16px;
+      margin-bottom: 15px;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    button {
+      width: 85%;
+      padding: 12px;
+      border-radius: 25px;
+      border: none;
+      background: #9b5cff;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover { background: #b77dff; transform: scale(1.05); }
+
+    .hidden { display: none; }
+
+    /* الصورة */
+    .love-img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 20px;
+      border: 3px solid #9b5cff;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .message {
+      font-size: 17px;
+      line-height: 1.8;
+      direction: rtl; /* اتجاه الكتابة من اليمين */
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    /* الأنيميشن */
+    .fade-in {
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="loginBox">
+    <h1>✨ Enter Password ✨</h1>
+    <input type="password" id="password" placeholder="كلمة السر الخاصة بنا...">
+    <br>
+    <button onclick="unlock()">🔓 Unlock</button>
+  </div>
+
+  <div class="container hidden fade-in" id="contentBox">
+    <h1>💖 Love Portal 💖</h1>
+
+    <img src="https://i.postimg.cc/SK8rRk7b/IMG-6664.jpg" class="love-img" alt="Love">
+
+    <div class="message">
+      <strong>You unlocked my heart 💕</strong><br>
+      أنا عمري ما كنت شاطر في الكلام، انا عارف ان الفتره دي مش الطف حاجه بينا والدنيا مكعبله بس انا واثق انها هتبقي احسن والله من اي وقت وهنرجع احسن.
+      <br><br>
+      بس من أول ما دخلتي حياتي وأنا حاسس إن في حاجة اتغيرت وجودك جنبي بيطمني، وضحكتك بتهون عليا أي تعب وبقيت بحس إن أي حاجة حلوة في الدنيا ناقصة لو مش معاكي.
+      <br><br>
+      إنتي مش مجرد شخص في حياتي إنتي إحساس، وأمان، وسبب ابتسامة بتيجي من غير سبب. فيكي تفاصيل صغيرة بس بتفرق، نظرة، كلمة، صوت… كلهم قريبين من قلبي قوي.
+      <br><br>
+      أنا مش بوعدك إن الدنيا دايمًا تبقى سهلة، بس بوعدك إني هفضل جنبك مهما حصل، أشاركك الفرح قبل الزعل وأختارك كل مرة من أول وجديد. لو في حاجة حلوة حصلتلي في حياتي فهي إنك دخلتيها وقلبي من غير تفكير اختارك هيفضل ليكي وبس.💖✨🌙✨
+    </div>
+
+    <div id="musicPlayer"></div>
+  </div>
+
+  <script>
+    function unlock() {
+      const input = document.getElementById("password").value;
+      const correctPassword = "2025"; 
+
+      if (input === correctPassword) {
+        // إخفاء صندوق الدخول وإظهار الرسالة
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("contentBox").classList.remove("hidden");
+        
+        // تشغيل الموسيقى
+        const videoID = "2Vv-BfVoq4g";
+        document.getElementById("musicPlayer").innerHTML = 
+          `<iframe width="0" height="0" src="https://www.youtube.com/embed/${videoID}?autoplay=1&loop=1&playlist=${videoID}" frameborder="0" allow="autoplay"></iframe>`;
+      } else {
+        alert("❌ الباسورد غلط يا روحي.. ركزي!");
+      }
+    }
+  </script>
+
+</body>
+</html>
